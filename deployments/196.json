@@ -1,0 +1,8 @@
+{
+  "chainId": 196,
+  "circuitId": 1,
+  "leashFactory": "0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472",
+  "processor": "0x751De312a6B3731e4FAECDa8a2d631c91a6673FD",
+  "tapeFactory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+  "transistors": "0xa9bb3d889F03f11eDBA5A0bF26b91E9660032aE1"
+}
