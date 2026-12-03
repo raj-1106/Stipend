@@ -117,7 +117,7 @@ export default function Landing() {
         <section>
           <h2 className="land-h">If the agent key leaks</h2>
           <p className="land-sub">
-            The most that can leave is about one rolling cap per window, only to recipients you listed, until you pause.
+            The most that can leave is about one rolling cap per window (up to roughly twice that across a window boundary), only to recipients you listed, until you pause.
           </p>
           <div className="card" style={{ padding: 0, overflow: "hidden" }}>
             {LEAK.map(([a, b], i) => (

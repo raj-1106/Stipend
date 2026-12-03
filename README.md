@@ -1,13 +1,13 @@
 # Stipend on X Layer: agent spending guard with a TapeOut policy circuit
 
-Status: contracts, tests, frontend, agent demo script and DeWEB publisher are written and tested against a local fork of X Layer. Nothing is deployed to mainnet. Everything marked UNVERIFIED must be confirmed on a pinned X Layer fork before it is relied on.
+Status: contracts, tests, frontend, agent demo script and DeWEB publisher are written and tested against a local fork of X Layer. The contracts are deployed on X Layer mainnet (processor 0x751De312a6B3731e4FAECDa8a2d631c91a6673FD, circuit ID 1, factory 0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472). The on-chain names are LeashFactory, LeashVault and a processor called "Leash Policy", the project's working name, and cannot change. The product is called Stipend.
 
 ## Product
 
 An AI agent gets an on-chain vault with a spending budget instead of a private key to your funds. The agent key can only call `spend()`. A TapeOut circuit decides whether each spend is allowed, held for owner approval, or denied. The owner console is a DeWEB page.
 
 Target users: teams running autonomous agents (trading, payments, x402 purchases) on X Layer.
-Revenue: per-vault creation fee plus a small basis-point fee on agent spend. Paid in OKB.
+Revenue: a flat per-vault creation fee, paid in OKB. A per-spend fee is deliberately not built.
 Why keep using it: policy chips are reusable, and every spend leaves an auditable allow/hold/deny verdict.
 
 ## Why the circuit is load-bearing (not decoration)
@@ -36,12 +36,12 @@ Default: non-upgradeable vault. Main compromise: depends on an upgradeable, unau
 ## Onchain / offchain boundary
 
 Onchain: vault funds, caps, spend ledger buckets, allowlist, owner, pending timelocked actions, policy circuit pin, the circuit itself.
-Offchain: console UI, agent runtime, truth-table rendering, spend history views (computed from events), notifications.
+Offchain: console UI, agent runtime, truth-table rendering, spend history views (read from contract state and the on-chain activity buffer, not from event logs), notifications.
 
 ## Contracts (limit is 3, target is 2)
 
 1. `LeashVault` (one per agent, non-upgradeable): holds OKB, enforces hard caps, evaluates the circuit, owns the timelock.
-2. `LeashFactory`: deploys vault clones (EIP-1167) and registers them so the console can list them.
+2. `LeashFactory`: deploys vaults (one full contract per vault, not clones) and registers them so the console can list them.
 
 Stretch, UNVERIFIED: owner is the holder of a TapeOut circuit NFT (bearer ownership via `ownerOf` on the circuits contract), and the vault address is an ERC-6551 container. If the container cannot host custom logic, the owner stays a plain address.
 
@@ -54,9 +54,9 @@ Stretch, UNVERIFIED: owner is the holder of a TapeOut circuit NFT (bearer owners
 | `tighten(perTx, period)` | owner | reduces risk | caps unchanged |
 | `request(kind)` loosen, withdraw, swap circuit, add recipient | owner | wants the change | nothing changes |
 | `execute()` after timelock | owner | wants the change | request stays pending, funds safe |
-| `cancel()` | owner | changed their mind | request expires and stays inert |
+| `cancel()` | owner | changed their mind | pending request is cleared |
 | `approve(spendId)` for an escalated spend | owner | unblocks the agent | spend stays held, funds safe |
-| `deposit()` | anyone | funds the agent | n/a |
+| plain OKB transfer (`receive`) | anyone | funds the agent | n/a |
 
 No function relies on a keeper. Every fund-moving path has a safe outcome when nobody calls.
 
@@ -148,7 +148,7 @@ Not tested, and needs a real run:
 
 ## Test status
 
-`forge test` passes 61 of 61 (the invariant suite counts as one test holding 7 invariants). Slither has not been run (it could not be installed in this WSL without sudo). Run it before any mainnet deploy.
+`forge test` passes 62 tests (the invariant suite holds 7 invariants). Slither was run on the contracts: 3 medium or high findings, all reviewed and benign (an intended payout to the recipient, a time-bucket index flagged as weak randomness, and an ignored return value). Low and informational findings were not reviewed.
 
 | Suite | Tests | What it covers |
 |---|---|---|

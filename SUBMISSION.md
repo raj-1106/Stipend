@@ -51,7 +51,7 @@ Honest limit: a one-time fee does not scale with usage. A per-spend or subscript
 - **Own processor and circuit.** We created our own processor through the TapeOut factory and taped the circuit out on it. Processor and circuit ID are above.
 - **DeWEB.** [IF DONE: the console is stored in circuit container `[CONTAINER]` and opens at `[GATEWAY LINK]`. IF NOT DONE: delete this bullet and say the app is hosted at the access link above.]
 
-Why the circuit matters and not just a Solidity `if`: the rules are public, immutable once taped out, evaluable for free by anyone (wallets, explorers, other projects), and swappable by the owner only through the delay. The vault also re-checks every hard limit itself, so a faulty or upgraded circuit can never allow more than the owner's caps. We say this plainly because TapeOut's contracts are third-party, upgradeable and unaudited.
+Why the circuit matters and not just a Solidity `if`: the rules are public, evaluable for free by anyone (wallets, explorers, other projects), and swappable by the owner only through the delay. The processor is a TapeOut beacon proxy that TapeOut itself can upgrade. The vault also re-checks every hard limit itself, so a faulty or upgraded circuit can never allow more than the owner's caps. We say this plainly because TapeOut's contracts are third-party, upgradeable and unaudited.
 
 ## What is new in this build
 
@@ -65,9 +65,9 @@ This idea first existed as Leash, a NEAR Protocol project: a keyless agent accou
 
 ## Testing
 
-- 61 Solidity tests: unit, fuzz, handler-driven invariants and fork tests against the live TapeOut contracts. Two hand-made mutations of the contract (dropping the rolling-window record, dropping the Solidity re-check) are caught by the suite.
+- 62 Solidity tests: unit, fuzz, handler-driven invariants and fork tests against the live TapeOut contracts. Two hand-made mutations of the contract (dropping the rolling-window record, dropping the Solidity re-check) are caught by the suite.
 - 40 browser checks against the built site with a mock wallet on a local fork, covering the full owner and agent journey, phone width, and that the site makes no request except to the RPC.
-- Not run: Slither, and any external audit. [UPDATE IF SLITHER IS RUN]
+- Slither was run: 3 medium or high findings, all reviewed and benign. No external audit.
 
 ## Known limits (say these in the video or the README, do not hide them)
 
