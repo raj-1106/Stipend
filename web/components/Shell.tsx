@@ -9,10 +9,21 @@ import { useWallet } from "@/lib/wallet";
 
 function Mark() {
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="8" fill="#0E1512" />
-      <path d="M8 17a6 6 0 1 1 6 6" stroke="#FFFFFF" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      <circle cx="14" cy="23" r="2" fill="#FFFFFF" />
+    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#0E1512" />
+      <circle cx="32" cy="32" r="18" fill="none" stroke="#2B3A33" strokeWidth="6" />
+      <circle
+        cx="32"
+        cy="32"
+        r="18"
+        fill="none"
+        stroke="#6FD3A0"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeDasharray="84.8 113.1"
+        transform="rotate(-90 32 32)"
+      />
+      <circle cx="32" cy="32" r="6.5" fill="#FFFFFF" />
     </svg>
   );
 }

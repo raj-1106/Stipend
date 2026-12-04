@@ -9,7 +9,7 @@ Give an AI agent a spending budget instead of a private key to your funds. A Tap
 ## Links
 
 - Live app: [ACCESS LINK]
-- Source: [REPO URL] (MIT)
+- Source: https://github.com/raj-1106/Stipend (MIT)
 - Policy circuit (X Layer mainnet, chain 196): processor `0x751De312a6B3731e4FAECDa8a2d631c91a6673FD`, circuit ID `1`
 - Factory (contract name `LeashFactory`): `0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472`
 - Demo video (3 minutes or less): [VIDEO URL]
