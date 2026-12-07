@@ -8,7 +8,7 @@ Give an AI agent a spending budget instead of a private key to your funds. A Tap
 
 ## Links
 
-- Live app: [ACCESS LINK]
+- Live app: https://stipend-one.vercel.app
 - Source: https://github.com/raj-1106/Stipend (MIT)
 - Policy circuit (X Layer mainnet, chain 196): processor `0x751De312a6B3731e4FAECDa8a2d631c91a6673FD`, circuit ID `1`
 - Factory (contract name `LeashFactory`): `0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472`
@@ -42,16 +42,16 @@ A flat creation fee, set when the factory is deployed (0.001 OKB in the default 
 
 Why users would pay: the fee is small next to the loss it prevents, and the policy is a reusable circuit, so each vault is cheap to set up. Why they would keep using it: held spends and the activity feed make the vault the place an owner supervises the agent every day.
 
-Honest limit: a one-time fee does not scale with usage. A per-spend or subscription fee is the obvious next step and is deliberately not built, because a cut inside the spend path would add risk to the safety-critical code. [STATE ANY REAL USAGE OR PILOT YOU HAVE]
+Honest limit: a one-time fee does not scale with usage. A per-spend or subscription fee is the obvious next step and is deliberately not built, because a cut inside the spend path would add risk to the safety-critical code. Real usage today: two vaults on mainnet, both created by the team. No outside users yet.
 
 ## How it uses TapeOut
 
 - **Circuit as the policy.** A 15-gate NAND circuit maps seven input bits to allow and hold. The vault calls `eval` on the processor in every spend, as a gas-capped static call that fails closed.
 - **Fully checkable.** The circuit has 7 inputs, so there are only 128 cases. The policy page shows every outcome and has a button that reads all 128 from the chain and compares them with the published rules. All 128 matched in our tests against the live contracts.
 - **Own processor and circuit.** We created our own processor through the TapeOut factory and taped the circuit out on it. Processor and circuit ID are above.
-- **DeWEB.** [IF DONE: the console is stored in circuit container `[CONTAINER]` and opens at `[GATEWAY LINK]`. IF NOT DONE: delete this bullet and say the app is hosted at the access link above.]
+- **Hosting.** The console is a static site hosted at the access link above. A DeWEB publisher script is written but the site is not published to DeWEB.
 
-Why the circuit matters and not just a Solidity `if`: the rules are public, evaluable for free by anyone (wallets, explorers, other projects), and swappable by the owner only through the delay. The processor is a TapeOut beacon proxy that TapeOut itself can upgrade. The vault also re-checks every hard limit itself, so a faulty or upgraded circuit can never allow more than the owner's caps. We say this plainly because TapeOut's contracts are third-party, upgradeable and unaudited.
+Why the circuit matters and not just a Solidity `if`: the rules are public, evaluable for free by anyone (wallets, explorers, other projects), and swappable by the owner only through the delay. The processor is a TapeOut beacon proxy. We read its beacon on chain: `owner()` returns the zero address, so we believe the processor logic cannot currently be changed (inferred, not proven). TapeOut's factory is a separate upgradeable proxy. The vault also re-checks every hard limit itself, so a faulty or changed circuit can never allow more than the owner's caps. We say this plainly because TapeOut's contracts are third-party and unaudited.
 
 ## What is new in this build
 

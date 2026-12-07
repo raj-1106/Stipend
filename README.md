@@ -1,10 +1,10 @@
 # Stipend on X Layer: agent spending guard with a TapeOut policy circuit
 
-Status: contracts, tests, frontend, agent demo script and DeWEB publisher are written and tested against a local fork of X Layer. The contracts are deployed on X Layer mainnet (processor 0x751De312a6B3731e4FAECDa8a2d631c91a6673FD, circuit ID 1, factory 0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472). The on-chain names are LeashFactory, LeashVault and a processor called "Leash Policy", the project's working name, and cannot change. The product is called Stipend.
+Status: live on X Layer mainnet and used (demo vault 0x99E9C61a588D73537886eD961E06e03061Ac5d6D has 11 recorded decisions: 5 allowed, 4 held, 2 denied). Tests also run against a fork of X Layer. Contracts (processor 0x751De312a6B3731e4FAECDa8a2d631c91a6673FD, circuit ID 1, factory 0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472). The on-chain names are LeashFactory, LeashVault and a processor called "Leash Policy", the project's working name, and cannot change. The product is called Stipend.
 
 ## Product
 
-An AI agent gets an on-chain vault with a spending budget instead of a private key to your funds. The agent key can only call `spend()`. A TapeOut circuit decides whether each spend is allowed, held for owner approval, or denied. The owner console is a DeWEB page.
+An AI agent gets an on-chain vault with a spending budget instead of a private key to your funds. The agent key can only call `spend()`. A TapeOut circuit decides whether each spend is allowed, held for owner approval, or denied. The owner console is a static web app: https://stipend-one.vercel.app
 
 Target users: teams running autonomous agents (trading, payments, x402 purchases) on X Layer.
 Revenue: a flat per-vault creation fee, paid in OKB. A per-spend fee is deliberately not built.
@@ -27,7 +27,7 @@ Defense in depth: Solidity enforces absolute hard caps regardless of the circuit
 | | Answer |
 |---|---|
 | Censorship resistance | Nobody can block the owner from pausing or withdrawing after the timelock. The agent path depends on the TapeOut processor staying callable. |
-| Open source and free | MIT license. Console is a static DeWEB site. |
+| Open source and free | MIT license. Console is a static site. |
 | Privacy | All spends, caps and recipients are public on-chain. Accepted for the MVP. |
 | Security | Owner controls funds and policy swaps. No upgrade proxy and no admin key on the vault. Emergency pause is owner-only and instant. Loosening or withdrawing is timelocked. |
 
@@ -89,7 +89,7 @@ Behaviour that differs from the early plan, on purpose:
 
 ## Frontend
 
-Next.js 16 static export in [web/](web/): create vault (`/`), vault dashboard (`/vault/?a=0x…`), policy circuit (`/policy/`). Everything is client side. It reads the chain with viem over plain `eth_call` and multicall, and signs with the browser's wallet. It needs no server, no event logs and no runtime request to any host other than the RPC, so it can be stored on DeWEB. Fonts are bundled at build time.
+Next.js 16 static export in [web/](web/): create vault (`/create/`), your vaults (`/vaults/`), vault dashboard (`/vault/?a=0x…`), policy circuit (`/policy/`). A redesigned copy of the same app is in [web-v2/](web-v2/). Everything is client side. It reads the chain with viem over plain `eth_call` and multicall, and signs with the browser's wallet. It needs no server, no event logs and no runtime request to any host other than the RPC, so it can be stored on DeWEB. Fonts are bundled at build time.
 
 The vault itself keeps the data the console needs: the last 32 decisions, the recipient list, held spends with their memo, and the pending timelocked change. Public X Layer RPCs refuse `eth_getLogs`, which is why nothing depends on logs.
 
@@ -204,8 +204,9 @@ About 0.2 BEM (0.1 to create the processor, 0.01 per mint call) and a small amou
 - Every transaction that moves funds prints the amount, checksummed destination and gas cost, then waits for a human to confirm.
 - Production ownership goes to a multisig, not the deployer account. Safe availability on X Layer is UNVERIFIED.
 
-## Runbook (to complete before launch)
+## Runbook
 
-- Network: X Layer mainnet, chain id 196.
-- Deploy and verify commands: to be written once contracts exist.
+- Network: X Layer mainnet, chain id 196. Deployed addresses: [deployments/196.json](deployments/196.json).
+- Deploy: `forge script script/Deploy.s.sol --rpc-url https://rpc.xlayer.tech --broadcast --account leash-deployer` (encrypted keystore, see Key handling).
+- Source verification on the explorer has not been done.
 - Post-deploy exercise: create a vault, deposit a small amount, spend within the caps, attempt an over-cap spend and a new recipient, confirm the deny and escalate verdicts.

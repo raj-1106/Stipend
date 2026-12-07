@@ -50,14 +50,14 @@ export default function CreateVaultPage() {
   const { account, client, wrongChain } = useWallet();
 
   const [agent, setAgent] = useState("");
-  const [perTx, setPerTx] = useState("1.0");
-  const [periodCap, setPeriodCap] = useState("3.0");
-  const [large, setLarge] = useState("0.5");
-  const [floor, setFloor] = useState("0.1");
+  const [perTx, setPerTx] = useState("0.002");
+  const [periodCap, setPeriodCap] = useState("0.005");
+  const [large, setLarge] = useState("0.001");
+  const [floor, setFloor] = useState("0.001");
   const [timelock, setTimelock] = useState(0);
   const [recipients, setRecipients] = useState<Address[]>([]);
   const [newRec, setNewRec] = useState("");
-  const [deposit, setDeposit] = useState("10");
+  const [deposit, setDeposit] = useState("0.01");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 

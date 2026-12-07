@@ -34,7 +34,7 @@ export type VaultState = {
   fetchedAtMs: number;
 };
 
-const MAX_HELD_SCAN = 30n;
+const MAX_HELD_SCAN = 500n;
 
 export async function loadVault(address: Address): Promise<VaultState> {
   const v = { address, abi: leashVaultAbi } as const;
