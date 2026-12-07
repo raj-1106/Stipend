@@ -1,6 +1,6 @@
 # Stipend on X Layer: agent spending guard with a TapeOut policy circuit
 
-Status: live on X Layer mainnet and used (demo vault 0x99E9C61a588D73537886eD961E06e03061Ac5d6D has 11 recorded decisions: 5 allowed, 4 held, 2 denied). Tests also run against a fork of X Layer. Contracts (processor 0x751De312a6B3731e4FAECDa8a2d631c91a6673FD, circuit ID 1, factory 0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472). The on-chain names are LeashFactory, LeashVault and a processor called "Leash Policy", the project's working name, and cannot change. The product is called Stipend.
+Status: live on X Layer mainnet (demo vault 0x99E9C61a588D73537886eD961E06e03061Ac5d6D has 11 recorded decisions: 5 allowed, 4 held, 2 denied). Tests also run against a fork of X Layer. Contracts (processor 0x751De312a6B3731e4FAECDa8a2d631c91a6673FD, circuit ID 1, factory 0x43a98e3FcCec981a11aa62c0C6CE4e8DE9837472). The on-chain names are LeashFactory, LeashVault and a processor called "Leash Policy", the project's working name, and cannot change. The product is called Stipend.
 
 ## Product
 
